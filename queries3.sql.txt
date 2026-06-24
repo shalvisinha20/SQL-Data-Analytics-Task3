@@ -1,0 +1,68 @@
+-- Use Database
+USE task3_sql;
+
+-- INNER JOIN
+SELECT
+    e.emp_id,
+    CONCAT(e.first_name, ' ', e.last_name) AS employee_name,
+    d.dept_name
+FROM employees e
+INNER JOIN departments d
+ON e.dept_id = d.dept_id;
+
+-- LEFT JOIN
+SELECT
+    e.emp_id,
+    CONCAT(e.first_name, ' ', e.last_name) AS employee_name,
+    s.salary
+FROM employees e
+LEFT JOIN salaries s
+ON e.emp_id = s.emp_id;
+
+-- UNION
+SELECT
+    emp_id,
+    first_name,
+    'Sales Team' AS team
+FROM employees
+WHERE dept_id = 1
+
+UNION
+
+SELECT
+    emp_id,
+    first_name,
+    'Marketing Team' AS team
+FROM employees
+WHERE dept_id = 2;
+
+-- Subquery
+SELECT
+    e.emp_id,
+    e.first_name,
+    s.salary
+FROM employees e
+JOIN salaries s
+ON e.emp_id = s.emp_id
+WHERE s.salary = (
+    SELECT MAX(salary)
+    FROM salaries
+);
+
+-- DISTINCT
+SELECT DISTINCT dept_name
+FROM departments;
+
+-- Aggregate + JOIN Report
+SELECT
+    d.dept_name,
+    COUNT(e.emp_id) AS total_employees,
+    ROUND(AVG(s.salary),2) AS avg_salary,
+    MAX(s.salary) AS highest_salary
+FROM departments d
+JOIN employees e
+ON d.dept_id = e.dept_id
+JOIN salaries s
+ON e.emp_id = s.emp_id
+GROUP BY d.dept_name
+ORDER BY avg_salary DESC;
